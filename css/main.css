@@ -522,11 +522,6 @@ img {
     padding: 0 var(--space-16);
   }
 
-  /* Hide name on homepage mobile - full name already shown on page */
-  .homepage .brand-name {
-    display: none;
-  }
-
   /* Header download button - mobile only */
   .header__download {
     display: flex;
