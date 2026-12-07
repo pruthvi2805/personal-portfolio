@@ -466,11 +466,12 @@ class ResumeTOC {
     }
 
     updateActiveFromScroll() {
-        const scrollPos = window.scrollY + 150;
+        const scrollPos = window.scrollY + 180;
         let activeSection = this.sections[0];
 
         for (const section of this.sections) {
-            if (section.element.offsetTop <= scrollPos) {
+            const sectionTop = section.element.getBoundingClientRect().top + window.scrollY;
+            if (sectionTop <= scrollPos) {
                 activeSection = section;
             }
         }
