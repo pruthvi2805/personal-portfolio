@@ -155,12 +155,12 @@ body {
   line-height: var(--line-height-normal);
   color: var(--color-text);
   background-color: var(--color-bg);
-  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+  transition: background-color var(--transition-base), color var(--transition-base);
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 main {
@@ -577,7 +577,7 @@ img {
     bottom: 0;
     left: 0;
     right: 0;
-    height: 56px;
+    min-height: 56px;
     background-color: var(--color-bg);
     border-top: 1px solid var(--color-border);
     z-index: var(--z-fixed);

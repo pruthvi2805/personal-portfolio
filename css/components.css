@@ -73,13 +73,10 @@
 .btn-accent {
   background: var(--color-accent);
   color: white;
-  box-shadow: 0 8px 20px hsla(var(--h-accent), 60%, 45%, 0.2);
 }
 
 .btn-accent:hover {
   background: var(--color-accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px hsla(var(--h-accent), 70%, 35%, 0.3);
 }
 
 /* ============================================
