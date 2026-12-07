@@ -301,6 +301,15 @@ img {
   letter-spacing: -0.01em;
 }
 
+.homepage .brand-name {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.homepage.is-scrolled-past-name .brand-name {
+  opacity: 1;
+}
+
 .brand-name__first,
 .brand-name__last {
   color: inherit;

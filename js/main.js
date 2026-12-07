@@ -214,7 +214,8 @@ class HeaderScroll {
     init() {
         if (!this.header) return;
 
-        window.addEventListener("scroll", () => {
+        const homeName = document.querySelector(".home__name");
+        const updateHeader = () => {
             const currentScroll = window.pageYOffset;
 
             // Subtle shadow when scrolled
@@ -223,7 +224,17 @@ class HeaderScroll {
             } else {
                 this.header.style.boxShadow = "none";
             }
-        });
+
+            // Show header brand name only once the hero h1 scrolls past the header
+            if (homeName) {
+                const headerBottom = this.header.getBoundingClientRect().bottom;
+                const nameBottom = homeName.getBoundingClientRect().bottom;
+                document.body.classList.toggle("is-scrolled-past-name", nameBottom <= headerBottom);
+            }
+        };
+
+        window.addEventListener("scroll", updateHeader, { passive: true });
+        updateHeader();
     }
 }
 
