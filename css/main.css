@@ -511,7 +511,7 @@ img {
 /* Mobile Navigation - Hamburger Menu */
 @media (max-width: 768px) {
   .header {
-    height: 44px;
+    height: 48px;
   }
 
   .nav {
@@ -523,11 +523,11 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     margin-left: auto;
     color: var(--color-text-tertiary);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
     transition: color var(--transition-fast);
   }
 
@@ -535,21 +535,44 @@ img {
     color: var(--color-primary);
   }
 
-  /* Hide hamburger and desktop nav on mobile - using bottom nav instead */
-  .nav__toggle,
+  .nav__toggle {
+    display: flex;
+    margin-left: var(--space-8);
+  }
+
   .nav__menu {
     display: none;
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-20) var(--space-16);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    z-index: 1020;
+  }
+
+  .nav__menu.active {
+    display: flex;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+    width: 100%;
+  }
+
+  .nav__menu .theme-toggle {
+    display: inline-flex;
   }
 
   /* Adjust main padding for smaller header */
   main {
-    padding-top: 44px;
-  }
-
-  /* Hide theme toggle in header on mobile - it's in the footer */
-  .header .theme-toggle,
-  .nav__menu .theme-toggle {
-    display: none;
+    padding-top: 48px;
   }
 }
 
@@ -559,91 +582,6 @@ img {
 
 .mobile-bottom-nav {
   display: none;
-}
-
-@media (max-width: 768px) {
-  .mobile-bottom-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    min-height: 56px;
-    background-color: var(--color-bg);
-    border-top: 1px solid var(--color-border);
-    z-index: var(--z-fixed);
-    padding: 0 var(--space-8);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  .mobile-bottom-nav__list {
-    display: flex;
-    width: 100%;
-    justify-content: space-around;
-    align-items: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .mobile-bottom-nav__link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-8) var(--space-16);
-    min-height: 44px;
-    text-decoration: none;
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    transition: color var(--transition-fast);
-    position: relative;
-  }
-
-  .mobile-bottom-nav__link::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%) scaleX(0);
-    width: 32px;
-    height: 2px;
-    background: var(--color-primary);
-    border-radius: 2px;
-    transition: transform var(--transition-fast);
-  }
-
-  .mobile-bottom-nav__link.active {
-    color: var(--color-primary);
-  }
-
-  .mobile-bottom-nav__link.active::before {
-    transform: translateX(-50%) scaleX(1);
-  }
-
-  /* Theme toggle in mobile nav */
-  .mobile-bottom-nav .theme-toggle {
-    display: flex;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
-
-  .mobile-bottom-nav .theme-toggle__icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Add padding to body so content isn't hidden behind bottom nav */
-  body {
-    padding-bottom: 56px;
-  }
-
-  /* Adjust footer margin on mobile */
-  .footer {
-    margin-bottom: 0;
-  }
 }
 
 /* ============================================
