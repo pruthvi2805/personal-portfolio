@@ -229,11 +229,13 @@ class HeaderScroll {
                 this.header.style.boxShadow = "none";
             }
 
-            // Smoothly fade header brand name in as hero h1 scrolls past the header
+            // Smoothly fade header brand name in only after hero h1 begins scrolling behind the header
             if (homeName) {
                 const headerBottom = this.header.getBoundingClientRect().bottom;
                 const rect = homeName.getBoundingClientRect();
-                let progress = (headerBottom + 16 - rect.top) / Math.max(rect.height, 1);
+                const startTop = headerBottom - (rect.height * 0.25);
+                const endTop = headerBottom - rect.height;
+                let progress = (startTop - rect.top) / Math.max(startTop - endTop, 1);
                 progress = Math.min(1, Math.max(0, progress));
                 if (reducedMotion) {
                     progress = progress > 0.5 ? 1 : 0;
