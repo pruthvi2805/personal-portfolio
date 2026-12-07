@@ -302,12 +302,9 @@ img {
 }
 
 .homepage .brand-name {
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.homepage.is-scrolled-past-name .brand-name {
-  opacity: 1;
+  opacity: var(--brand-progress, 0);
+  transform: translateY(calc((1 - var(--brand-progress, 0)) * 4px));
+  will-change: opacity, transform;
 }
 
 .brand-name__first,

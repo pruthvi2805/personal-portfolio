@@ -215,7 +215,11 @@ class HeaderScroll {
         if (!this.header) return;
 
         const homeName = document.querySelector(".home__name");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let ticking = false;
+
         const updateHeader = () => {
+            ticking = false;
             const currentScroll = window.pageYOffset;
 
             // Subtle shadow when scrolled
@@ -225,15 +229,28 @@ class HeaderScroll {
                 this.header.style.boxShadow = "none";
             }
 
-            // Show header brand name only once the hero h1 scrolls past the header
+            // Smoothly fade header brand name in as hero h1 scrolls past the header
             if (homeName) {
                 const headerBottom = this.header.getBoundingClientRect().bottom;
-                const nameBottom = homeName.getBoundingClientRect().bottom;
-                document.body.classList.toggle("is-scrolled-past-name", nameBottom <= headerBottom);
+                const rect = homeName.getBoundingClientRect();
+                let progress = (headerBottom + 16 - rect.top) / Math.max(rect.height, 1);
+                progress = Math.min(1, Math.max(0, progress));
+                if (reducedMotion) {
+                    progress = progress > 0.5 ? 1 : 0;
+                }
+                document.documentElement.style.setProperty("--brand-progress", progress.toFixed(3));
             }
         };
 
-        window.addEventListener("scroll", updateHeader, { passive: true });
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateHeader);
+            }
+        };
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
         updateHeader();
     }
 }
