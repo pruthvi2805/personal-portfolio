@@ -28,13 +28,26 @@
 }
 
 .btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: var(--color-accent-contrast);
+}
+
+[data-theme="dark"] .btn-primary {
   background-color: var(--color-text);
   color: var(--color-bg);
   border-color: var(--color-text);
 }
 
-.btn-primary:hover {
+[data-theme="dark"] .btn-primary:hover {
   opacity: 0.9;
+  background-color: var(--color-text);
   color: var(--color-bg);
 }
 
