@@ -12,53 +12,50 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
-  padding: var(--space-12) var(--space-24);
-  min-height: 48px;
+  padding: var(--space-12) var(--space-20);
+  min-height: 44px;
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   font-family: var(--font-sans);
   text-decoration: none;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
   position: relative;
-  overflow: hidden;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
   -webkit-tap-highlight-color: transparent;
 }
 
 .btn-primary {
-  background: var(--gradient-primary);
-  color: white;
-  box-shadow: var(--shadow-md), 0 0 0 1px hsla(var(--h-primary), 80%, 45%, 0.2);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg), 0 0 0 1px hsla(var(--h-primary), 80%, 45%, 0.4);
-  color: white;
+  opacity: 0.9;
+  color: var(--color-bg);
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .btn-secondary {
-  background-color: var(--glass-bg);
-  backdrop-filter: blur(var(--blur-sm));
-  transition: all var(--transition-base);
+  background-color: var(--color-bg-elevated);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border);
 }
 
 .btn-secondary:hover {
-  background: var(--color-bg-tertiary);
+  background-color: var(--color-bg-secondary);
   border-color: var(--color-border-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
 }
 
 .btn-tertiary {
@@ -97,27 +94,20 @@
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-32);
-  transition: all var(--transition-base);
+  padding: var(--space-24);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
   position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-xl);
   border-color: var(--color-border-hover);
 }
 
-/* Default to a high-end glass feel where appropriate */
 .card-glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--blur-md)) saturate(120%);
-  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(120%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
 }
 
 .card__title {
@@ -142,23 +132,20 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
+  padding: 4px 10px;
   background-color: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   border-radius: var(--radius-sm);
-  font-size: 11px;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
   border: 1px solid var(--color-border);
-  transition: all var(--transition-base);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .tag:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: white;
-  transform: translateY(-1px);
+  border-color: var(--color-border-hover);
+  color: var(--color-text);
 }
 
 /* ============================================
@@ -411,16 +398,12 @@
 
 .glass-card {
   background-color: var(--color-bg-elevated);
-  backdrop-filter: saturate(180%) blur(var(--blur-md));
-  -webkit-backdrop-filter: saturate(180%) blur(var(--blur-md));
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-48);
-  transition: all var(--transition-slow);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  transition: border-color var(--transition-fast);
 }
 
 .glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl);
   border-color: var(--color-border-hover);
 }
