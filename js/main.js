@@ -173,13 +173,16 @@ class SmoothScroll {
                     const header = document.querySelector(".header");
                     let totalOffset = header ? header.offsetHeight : 0;
 
-                    // Account for sticky mobile nav on resume page
-                    const mobileNav = document.querySelector(".resume-mobile-nav");
-                    if (mobileNav && window.innerWidth <= 768) {
-                        totalOffset += mobileNav.offsetHeight;
+                    if (targetId === "#top") {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        return;
                     }
 
-                    totalOffset += 20; // Buffer space
+                    // Account for sticky mobile nav only for subsections inside #resume
+                    const mobileNav = document.querySelector(".resume-mobile-nav");
+                    if (targetId !== "#resume" && mobileNav && window.innerWidth <= 768) {
+                        totalOffset += mobileNav.offsetHeight + 16;
+                    }
 
                     const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
                     let offsetPosition = elementPosition - totalOffset;
@@ -453,10 +456,12 @@ class ResumeTOC {
             link.classList.toggle("active", isActive);
         });
 
-        // Scroll mobile nav to show active tab
+        // Scroll mobile nav list horizontally without jumping vertical page scroll
         const activeLink = [...this.mobileLinks].find(l => l.getAttribute("href") === `#${id}`);
-        if (activeLink && this.mobileNav) {
-            activeLink.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        const mobileList = this.mobileNav ? this.mobileNav.querySelector(".resume-mobile-nav__list") : null;
+        if (activeLink && mobileList) {
+            const targetLeft = activeLink.offsetLeft - (mobileList.clientWidth / 2) + (activeLink.clientWidth / 2);
+            mobileList.scrollTo({ left: Math.max(0, targetLeft), behavior: "auto" });
         }
     }
 
@@ -472,6 +477,18 @@ class ResumeTOC {
 
         if (this.currentActiveId !== activeSection.id) {
             this.setActiveLink(activeSection.id);
+        }
+
+        // Sync top/bottom nav active state between Home (#top) and Resume (#resume)
+        const resumeBand = document.getElementById("resume");
+        if (resumeBand) {
+            const inResume = window.scrollY + 140 >= resumeBand.offsetTop;
+            document.querySelectorAll(".nav__link[href=\"#top\"], .mobile-bottom-nav__link[href=\"#top\"]").forEach(el => {
+                el.classList.toggle("active", !inResume);
+            });
+            document.querySelectorAll(".nav__link[href=\"#resume\"], .mobile-bottom-nav__link[href=\"#resume\"]").forEach(el => {
+                el.classList.toggle("active", inResume);
+            });
         }
     }
 }
